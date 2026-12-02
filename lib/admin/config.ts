@@ -77,3 +77,16 @@ export const SOCIAL_DOMAINS = [
   "deliveroo.*",
   "just-eat.*",
 ];
+
+/**
+ * Unit prices in US dollars, used only to show an estimate before a search. Read on 2026-12-02 from
+ * the Google Maps Platform and Anthropic price lists; free monthly allowances are ignored.
+ */
+export const PRICES_USD = {
+  /** Geocoding API: $5 per 1,000 requests. */
+  geocode: 0.005,
+  /** Places API (New) Text Search, Enterprise fields (website, phone, rating): $35 per 1,000 requests. */
+  textSearchPage: 0.035,
+  /** One judged website: about 7,000 input tokens (two screenshots and the page text) and 1,500 output tokens. */
+  analysis: 0.03,
+};
