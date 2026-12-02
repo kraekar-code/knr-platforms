@@ -27,6 +27,8 @@ export async function adminFetch<T>(url: string, init?: { method?: string; body?
   const body = await response.json().catch(() => null);
   if (response.ok) return { ok: true, data: body as T };
   const code = typeof body?.error === "string" ? body.error : "internal";
-  const message = ERROR_MESSAGES[code as AdminErrorCode] ?? (typeof body?.message === "string" ? body.message : GENERIC_MESSAGE);
+  const fromServer = typeof body?.message === "string" ? body.message : null;
+  // The server's wording wins when it says more than the table does (which variable is missing).
+  const message = (code === "analysis_not_configured" ? fromServer : null) ?? ERROR_MESSAGES[code as AdminErrorCode] ?? fromServer ?? GENERIC_MESSAGE;
   return { ok: false, code, message };
 }

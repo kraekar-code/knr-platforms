@@ -2,6 +2,7 @@ import Link from "next/link";
 import RankingTable from "@/components/admin/RankingTable";
 import { EmptyState } from "@/components/admin/states";
 import { ghostButtonClass } from "@/components/admin/styles";
+import { requirePageSession } from "@/lib/admin/auth/session";
 import { getDb } from "@/lib/admin/db/client";
 import { getRanking } from "@/lib/admin/searches";
 
@@ -9,6 +10,7 @@ const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase("fr-FR") +
 const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`;
 
 export default async function RankingPage({ params }: { params: Promise<{ id: string }> }) {
+  await requirePageSession();
   const { id } = await params;
   const ranking = await getRanking(getDb(), id, { includeDismissed: true });
   if (!ranking) {

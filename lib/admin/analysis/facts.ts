@@ -76,7 +76,7 @@ export function classifyFailure(input: { errorMessage?: string; status?: number;
 
   if (errorMessage) {
     if (/ERR_NAME_NOT_RESOLVED|ENOTFOUND|ERR_NAME_RESOLUTION_FAILED/i.test(errorMessage)) return "dns";
-    if (/timeout/i.test(errorMessage)) return "timeout";
+    if (/timeout|TIMED_OUT/i.test(errorMessage)) return "timeout";
     return "other";
   }
   // A challenge page often comes with a 403 or a 503: it is a refusal, whatever the status.

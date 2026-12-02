@@ -25,7 +25,8 @@ export async function purgeExpiredBusinesses(db: Db, store: CaptureStore, now: D
   await db.delete(businesses).where(inArray(businesses.id, ids));
   const emptied = await db
     .delete(searches)
-    .where(notExists(db.select({ one: sql`1` }).from(searchResults).where(sql`${searchResults.searchId} = ${searches.id}`)))
+    // Only old searches: a search created a moment ago is empty because its results are still being written.
+    .where(and(lt(searches.createdAt, cutoff), notExists(db.select({ one: sql`1` }).from(searchResults).where(sql`${searchResults.searchId} = ${searches.id}`))))
     .returning({ id: searches.id });
   return { businesses: ids.length, searches: emptied.length };
 }

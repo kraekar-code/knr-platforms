@@ -133,7 +133,8 @@ let anthropic: Anthropic | undefined;
 
 /** Judges with the real API. Reads ANTHROPIC_API_KEY on first use. */
 export const judgeSite: JudgeSite = (input) => {
-  anthropic ??= new Anthropic();
+  // Bounded so that one slow answer cannot outlive the function running the analysis.
+  anthropic ??= new Anthropic({ timeout: 45_000, maxRetries: 1 });
   const client = anthropic;
   return createJudge({ parse: (body) => client.beta.messages.parse(body) })(input);
 };

@@ -77,6 +77,20 @@ describe("requeueStale", () => {
   });
 });
 
+describe("an analysis that keeps killing its worker", () => {
+  it("is given up as a timeout after its second run instead of being retried forever", async () => {
+    const id = await queued(await business("a", "https://slow.example"), minutesAgo(30));
+    expect((await claimNext(db, minutesAgo(20)))?.analysisId).toBe(id);
+    expect(await requeueStale(db, minutesAgo(14))).toBe(1);
+    expect((await claimNext(db, minutesAgo(13)))?.analysisId).toBe(id);
+
+    expect(await requeueStale(db, NOW)).toBe(0);
+    const [row] = await db.select().from(analyses).where(eq(analyses.id, id));
+    expect(row).toMatchObject({ status: "failed", failureCode: "timeout", failureDetail: "Le site n'a pas répondu à temps.", finishedAt: NOW });
+    expect(await claimNext(db, NOW)).toBeNull();
+  });
+});
+
 describe("runNext", () => {
   it("does nothing on an empty queue", async () => {
     expect(await runNext(db, neverUsed, NOW)).toEqual({ processed: false, remaining: 0 });

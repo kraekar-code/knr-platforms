@@ -38,6 +38,8 @@ const FAILURE_DETAILS = {
   error: "L'analyse a échoué. Réessayez.",
 } as const;
 
+const KEY_REFUSED = "Anthropic a refusé la clé. Vérifiez ANTHROPIC_API_KEY dans les variables d'environnement Vercel.";
+
 function failed(failureCode: keyof typeof FAILURE_DETAILS, finalUrl: string | null): AnalysisOutcome {
   return { status: "failed", failureCode, failureDetail: FAILURE_DETAILS[failureCode], finalUrl };
 }
@@ -70,6 +72,9 @@ export async function analyzeBusiness(business: AnalyzedBusiness, analysisId: st
   try {
     const capture = await deps.capturePage(business.websiteUri);
     finalUrl = capture.finalUrl;
+    // A domain that only forwards to a Facebook page is a business without a site of its own,
+    // whether or not that page then lets a robot in.
+    if (capture.finalUrl && classifyWebsiteUri(capture.finalUrl) === "social") return social(capture.finalUrl, capture.finalUrl);
     if (!capture.ok) {
       const brokenReason = isBroken(capture.reason) ? BROKEN_REASONS[capture.reason] : undefined;
       if (brokenReason) return { status: "done", siteKind: "broken", score: fixedScore("broken"), reasons: [brokenReason], finalUrl };
@@ -77,9 +82,6 @@ export async function analyzeBusiness(business: AnalyzedBusiness, analysisId: st
       console.error("[analysis] capture failed", hostOf(business.websiteUri), capture.detail);
       return failed("error", finalUrl);
     }
-    // A domain that only forwards to a Facebook page is a business without a site of its own.
-    if (classifyWebsiteUri(capture.finalUrl) === "social") return social(capture.finalUrl, capture.finalUrl);
-
     const judgement = await deps.judgeSite({
       url: capture.finalUrl,
       facts: capture.facts,
@@ -104,6 +106,11 @@ export async function analyzeBusiness(business: AnalyzedBusiness, analysisId: st
     if (error instanceof JudgeInvalidError) {
       console.error("[analysis] judgement rejected", hostOf(business.websiteUri), error.message);
       return failed("judge_invalid", finalUrl);
+    }
+    const status = (error as { status?: unknown } | null)?.status;
+    if (status === 401 || status === 403) {
+      console.error("[analysis] Anthropic refused the key", status);
+      return { status: "failed", failureCode: "error", failureDetail: KEY_REFUSED, finalUrl };
     }
     console.error("[analysis] unexpected failure", hostOf(business.websiteUri), error);
     return failed("error", finalUrl);

@@ -2,11 +2,13 @@ import SearchForm from "@/components/admin/SearchForm";
 import SearchList from "@/components/admin/SearchList";
 import { blobStore } from "@/lib/admin/analysis/storage";
 import { estimateSearchCostUsd } from "@/lib/admin/cost";
+import { requirePageSession } from "@/lib/admin/auth/session";
 import { getDb } from "@/lib/admin/db/client";
 import { purgeExpiredBusinesses } from "@/lib/admin/retention";
 import { listSearches } from "@/lib/admin/searches";
 
 export default async function SearchesPage() {
+  await requirePageSession();
   const db = getDb();
   // Housekeeping rides on the page the owner opens first; a failure here must not hide the searches.
   await purgeExpiredBusinesses(db, blobStore).catch((error) => console.error("[retention] purge failed", error));

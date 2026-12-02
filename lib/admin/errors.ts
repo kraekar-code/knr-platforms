@@ -6,7 +6,8 @@ export type AdminErrorCode =
   | "no_results"
   | "invalid_input"
   | "unauthorized"
-  | "rate_limited";
+  | "rate_limited"
+  | "analysis_not_configured";
 
 /** An expected failure the interface knows how to explain. */
 export class AdminError extends Error {
@@ -28,6 +29,7 @@ export const ADMIN_ERROR_STATUS: Record<AdminErrorCode, number> = {
   invalid_input: 400,
   unauthorized: 401,
   rate_limited: 429,
+  analysis_not_configured: 503,
 };
 
 /** What the interface tells the owner for each expected failure. */
@@ -40,6 +42,7 @@ export const ERROR_MESSAGES: Record<AdminErrorCode, string> = {
   invalid_input: "Vérifiez le lieu, le rayon et le type de commerce.",
   unauthorized: "Votre session a expiré. Reconnectez-vous.",
   rate_limited: "Trop de tentatives. Réessayez dans quelques minutes.",
+  analysis_not_configured: "L'analyse des sites n'est pas configurée.",
 };
 
 export function adminError(code: AdminErrorCode): AdminError {

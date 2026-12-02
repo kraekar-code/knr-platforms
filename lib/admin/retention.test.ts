@@ -15,8 +15,8 @@ beforeEach(async () => {
   db = await createTestDb();
 });
 
-async function search(name: string) {
-  const [row] = await db.insert(searches).values({ queryLocation: name, resolvedLocation: name, lat: 48, lng: 2, radiusKm: 5, category: "coiffeur" }).returning();
+async function search(name: string, createdAt: Date = NOW) {
+  const [row] = await db.insert(searches).values({ queryLocation: name, resolvedLocation: name, lat: 48, lng: 2, radiusKm: 5, category: "coiffeur", createdAt }).returning();
   return row.id;
 }
 
@@ -52,7 +52,7 @@ describe("purgeExpiredBusinesses", () => {
   });
 
   it("deletes a search once none of its businesses is left", async () => {
-    const emptied = await search("emptied");
+    const emptied = await search("emptied", daysAgo(40));
     const alive = await search("alive");
     await business("old", daysAgo(40), emptied);
     await business("recent", daysAgo(1), alive);
@@ -71,6 +71,14 @@ describe("purgeExpiredBusinesses", () => {
     await purgeExpiredBusinesses(db, store, NOW);
     expect(await store.read(keys.desktopTop)).toBeNull();
     expect(await store.read(keys.mobileFull)).toBeNull();
+  });
+
+  it("leaves alone a search that is still being filled", async () => {
+    const filling = await search("just created, results not inserted yet");
+    const old = await search("old", daysAgo(40));
+    await business("old", daysAgo(40), old);
+    await purgeExpiredBusinesses(db, memoryStore(), NOW);
+    expect((await db.select().from(searches)).map((r) => r.id)).toEqual([filling]);
   });
 
   it("does nothing when everything is recent", async () => {

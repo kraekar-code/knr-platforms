@@ -9,6 +9,7 @@ const PAGES: Record<string, string> = {
   "/simple": `<!doctype html><html><head><title>Salon Martine</title><meta name="viewport" content="width=device-width, initial-scale=1"></head>
     <body><h1>Salon Martine</h1><p>Nos horaires : du lundi au samedi.</p>
     <img src="/pixel.png" width="320" height="160"><img src="/pixel.png" width="40" height="40"><footer>© 2014</footer></body></html>`,
+  "/framed": `<!doctype html><html><head><title>Cadre</title></head><body><p>Bonjour</p><iframe src="/to-blocked"></iframe></body></html>`,
   "/wide": `<!doctype html><html><head><title>Large</title></head><body><div style="width:1200px;height:50px;background:#ccc">large</div></body></html>`,
 };
 const PIXEL = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
@@ -26,11 +27,13 @@ describe.skipIf(!hasBrowser)("capturePage (real Chromium)", () => {
       if (path === "/pixel.png") return res.writeHead(200, { "content-type": "image/png" }).end(PIXEL);
       if (path === "/down") return res.writeHead(503, { "content-type": "text/html" }).end("<h1>Service Unavailable</h1>");
       if (path === "/redirect") return res.writeHead(302, { location: "/simple" }).end();
+      if (path === "/to-blocked") return res.writeHead(302, { location: `http://127.0.0.2:${(server.address() as AddressInfo).port}/secret` }).end();
+      if (path === "/secret") return res.writeHead(200, { "content-type": "text/html" }).end("<h1>Interne</h1>");
       const html = PAGES[path];
       if (!html) return res.writeHead(404).end("not found");
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(html);
     });
-    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    await new Promise<void>((resolve) => server.listen(0, "0.0.0.0", resolve));
     base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   });
   afterAll(() => new Promise<void>((resolve) => server.close(() => resolve())));
@@ -74,6 +77,17 @@ describe.skipIf(!hasBrowser)("capturePage (real Chromium)", () => {
     expect(await capturePage("http://169.254.169.254/latest/meta-data")).toMatchObject({ ok: false, reason: "other" });
     expect(hits["/simple"] ?? 0).toBe(before);
   });
+
+  it("reads nothing from a private address reached by redirect", async () => {
+    // The test server answers on 127.0.0.1 (allowed here) and on 127.0.0.2 (blocked here).
+    const guarded = createCapturePage({ isBlockedHost: (host) => host === "127.0.0.2" });
+    expect(await guarded(`${base}/to-blocked`)).toEqual({ ok: false, reason: "other", detail: "Redirection vers une adresse privée refusée.", finalUrl: null });
+  }, 60_000);
+
+  it("reads nothing from a private address shown in a frame by redirect", async () => {
+    const guarded = createCapturePage({ isBlockedHost: (host) => host === "127.0.0.2" });
+    expect(await guarded(`${base}/framed`)).toMatchObject({ ok: false, reason: "other", detail: "Redirection vers une adresse privée refusée." });
+  }, 60_000);
 
   it("refuses anything that is not http or https", async () => {
     expect(await capturePage("file:///etc/passwd")).toMatchObject({ ok: false, reason: "other" });

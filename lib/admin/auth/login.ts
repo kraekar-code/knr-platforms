@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { Db } from "../db/client";
 import { verifyCredentials } from "./password";
-import { isLoginBlocked, recordLoginAttempt } from "./rate-limit";
+import { openLoginAttempt, settleLoginAttempt } from "./rate-limit";
 import { createSessionToken, SESSION_COOKIE, sessionCookieOptions } from "./session";
 
 const Body = z.object({ email: z.string().max(320), password: z.string().max(1024) });
@@ -19,12 +19,13 @@ function serializeCookie(name: string, value: string, o: ReturnType<typeof sessi
 /** POST /api/admin/login. One message for every wrong credential, so the form reveals nothing. */
 export async function handleLogin(request: Request, db: Db, now: Date = new Date()): Promise<Response> {
   const ip = clientIp(request);
-  if (await isLoginBlocked(db, ip, now)) {
+  const attemptId = await openLoginAttempt(db, ip, now);
+  if (!attemptId) {
     return Response.json({ error: "Trop de tentatives. Réessayez dans quelques minutes." }, { status: 429 });
   }
   const body = Body.safeParse(await request.json().catch(() => null));
   const ok = body.success && verifyCredentials(body.data.email, body.data.password);
-  await recordLoginAttempt(db, ip, ok, now);
+  await settleLoginAttempt(db, attemptId, ok);
   if (!ok || !body.success) {
     return Response.json({ error: "Identifiants incorrects." }, { status: 401 });
   }

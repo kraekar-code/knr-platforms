@@ -15,8 +15,8 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
  * calls in flight and reports after each one. Stops when the queue is empty, when the page is
  * left, or after three failures in a row.
  */
-export function useAnalysisRunner(hasPending: boolean, onProgress: () => void): { interrupted: boolean; resume: () => void } {
-  const [interrupted, setInterrupted] = useState(false);
+export function useAnalysisRunner(hasPending: boolean, onProgress: () => void): { interrupted: string | null; resume: () => void } {
+  const [interrupted, setInterrupted] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const onProgressRef = useRef(onProgress);
   onProgressRef.current = onProgress;
@@ -33,9 +33,11 @@ export function useAnalysisRunner(hasPending: boolean, onProgress: () => void): 
         if (!result.ok) {
           if (result.code === "unauthorized") return; // adminFetch is already leaving for the login page
           errors += 1;
-          if (errors >= MAX_ERRORS_IN_A_ROW) {
+          // Retrying cannot fix a missing key: stop at once and say which one.
+          const hopeless = result.code === "analysis_not_configured";
+          if (hopeless || errors >= MAX_ERRORS_IN_A_ROW) {
             active = false;
-            setInterrupted(true);
+            setInterrupted(hopeless ? result.message : "L'analyse s'est interrompue.");
             return;
           }
           await sleep(ERROR_PAUSE_MS);
@@ -56,7 +58,7 @@ export function useAnalysisRunner(hasPending: boolean, onProgress: () => void): 
   }, [hasPending, interrupted, attempt]);
 
   const resume = useCallback(() => {
-    setInterrupted(false);
+    setInterrupted(null);
     setAttempt((n) => n + 1);
   }, []);
 

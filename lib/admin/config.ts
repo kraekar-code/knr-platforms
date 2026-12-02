@@ -29,6 +29,8 @@ export const PAGE_TIMEOUT_MS = 20_000;
 export const FULLPAGE_MAX_HEIGHT = 6000;
 export const VISIBLE_TEXT_MAX_CHARS = 8000;
 export const ANALYSIS_CONCURRENCY = 3;
+/** An analysis whose worker died is started again once; a second death is recorded as a timeout. */
+export const MAX_ANALYSIS_ATTEMPTS = 2;
 export const STALE_RUNNING_MIN = 5;
 
 export const JUDGE_MODEL = "claude-sonnet-5-5";

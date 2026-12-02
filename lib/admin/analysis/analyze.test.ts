@@ -66,6 +66,22 @@ describe("analyzeBusiness", () => {
     expect(d.save).not.toHaveBeenCalled();
   });
 
+  it("treats a site that redirects to a social page as social even when that page blocks robots", async () => {
+    const d = deps({ ok: false, reason: "blocked", detail: "HTTP 429", finalUrl: "https://www.instagram.com/salonmartine/" });
+    expect(await analyzeBusiness(site("https://salon-martine.fr"), "an-1", d)).toEqual({
+      status: "done", siteKind: "social", score: 95, reasons: ["Seulement une page instagram.com"],
+      finalUrl: "https://www.instagram.com/salonmartine/",
+    });
+  });
+
+  it("says so when the Anthropic key is refused", async () => {
+    const refused = Object.assign(new Error("401 invalid x-api-key"), { status: 401 });
+    const d = deps(okCapture("https://salon-martine.fr/"), refused);
+    expect(await analyzeBusiness(site("https://salon-martine.fr"), "an-1", d)).toMatchObject({
+      status: "failed", failureCode: "error", failureDetail: "Anthropic a refusé la clé. Vérifiez ANTHROPIC_API_KEY dans les variables d'environnement Vercel.",
+    });
+  });
+
   it.each([
     ["dns", "Site en panne : domaine introuvable"],
     ["parking", "Site en panne : page de parking"],

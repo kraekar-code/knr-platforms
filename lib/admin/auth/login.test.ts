@@ -55,6 +55,18 @@ describe("POST /api/admin/login", () => {
     expect(other.status).toBe(200);
   });
 
+  it("holds the limit against attempts sent all at once", async () => {
+    const answers = await Promise.all(Array.from({ length: 30 }, () => handleLogin(post({ email: "owner@example.fr", password: "wrong" }), db)));
+    expect(answers.filter((res) => res.status === 401).length).toBeLessThanOrEqual(5);
+  });
+
+  it("does not let blocked attempts extend the lockout", async () => {
+    const t0 = new Date("2026-12-02T10:00:00Z");
+    for (let i = 0; i < 8; i += 1) await handleLogin(post({ email: "owner@example.fr", password: "wrong" }), db, new Date(t0.getTime() + i * 60_000));
+    const later = new Date(t0.getTime() + 20 * 60_000); // the five counted failures are now older than the window
+    expect((await handleLogin(post({ email: "owner@example.fr", password: "s3cret-pass" }), db, later)).status).toBe(200);
+  });
+
   it("treats a malformed body as wrong credentials", async () => {
     expect((await handleLogin(post("not json"), db)).status).toBe(401);
     expect((await handleLogin(post({ email: 3 }), db)).status).toBe(401);

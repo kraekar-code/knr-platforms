@@ -1,5 +1,5 @@
-import { and, count, eq, inArray, lt, sql } from "drizzle-orm";
-import { ANALYSIS_TTL_DAYS, STALE_RUNNING_MIN } from "../config";
+import { and, count, eq, gte, inArray, lt, sql } from "drizzle-orm";
+import { ANALYSIS_TTL_DAYS, MAX_ANALYSIS_ATTEMPTS, STALE_RUNNING_MIN } from "../config";
 import { type AnalysisRow, currentAnalyses } from "../db/analyses";
 import type { Db } from "../db/client";
 import { analyses, businesses } from "../db/schema";
@@ -39,7 +39,7 @@ type Claim = { analysisId: string; businessId: string };
  */
 export async function claimNext(db: Db, now: Date = new Date()): Promise<Claim | null> {
   const result = await db.execute(sql`
-    UPDATE analyses SET status = 'running', started_at = ${now.toISOString()}
+    UPDATE analyses SET status = 'running', started_at = ${now.toISOString()}, attempts = attempts + 1
     WHERE id = (
       SELECT id FROM analyses WHERE status = 'queued'
       ORDER BY created_at, id LIMIT 1 FOR UPDATE SKIP LOCKED
@@ -50,13 +50,22 @@ export async function claimNext(db: Db, now: Date = new Date()): Promise<Claim |
   return row ? { analysisId: row.id, businessId: row.business_id } : null;
 }
 
-/** Puts back in the queue the analyses whose worker died mid-run. Returns how many. */
+/**
+ * Deals with the analyses whose worker died mid-run: back in the queue the first time, given up
+ * as a timeout after that, so a site that always outlives the function is not paid for forever.
+ * Returns how many went back in the queue.
+ */
 export async function requeueStale(db: Db, now: Date = new Date()): Promise<number> {
   const cutoff = new Date(now.getTime() - STALE_RUNNING_MIN * 60_000);
+  const stale = and(eq(analyses.status, "running"), lt(analyses.startedAt, cutoff));
+  await db
+    .update(analyses)
+    .set({ status: "failed", failureCode: "timeout", failureDetail: "Le site n'a pas répondu à temps.", finishedAt: now })
+    .where(and(stale, gte(analyses.attempts, MAX_ANALYSIS_ATTEMPTS)));
   const rows = await db
     .update(analyses)
     .set({ status: "queued", startedAt: null })
-    .where(and(eq(analyses.status, "running"), lt(analyses.startedAt, cutoff)))
+    .where(stale)
     .returning({ id: analyses.id });
   return rows.length;
 }

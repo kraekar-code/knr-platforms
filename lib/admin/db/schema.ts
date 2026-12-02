@@ -69,6 +69,8 @@ export const analyses = pgTable(
     reasons: jsonb("reasons").$type<string[]>().notNull().default([]),
     facts: jsonb("facts"),
     captures: jsonb("captures").$type<Record<string, string>>(),
+    /** How many times a worker has started this analysis. */
+    attempts: integer("attempts").notNull().default(0),
     failureCode: text("failure_code").$type<FailureCode>(),
     failureDetail: text("failure_detail"),
     finalUrl: text("final_url"),

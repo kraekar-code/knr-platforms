@@ -1,10 +1,12 @@
 import RankingTable from "@/components/admin/RankingTable";
+import { requirePageSession } from "@/lib/admin/auth/session";
 import { getDb } from "@/lib/admin/db/client";
 import { getSelection } from "@/lib/admin/searches";
 
 const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`;
 
 export default async function SelectionPage() {
+  await requirePageSession();
   const rows = await getSelection(getDb());
   return (
     <>

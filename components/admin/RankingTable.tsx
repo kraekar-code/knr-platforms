@@ -59,7 +59,7 @@ export default function RankingTable({ rows, mode }: { rows: RankingRow[]; mode:
 
   const refresh = useCallback(() => router.refresh(), [router]);
   const counts = useMemo(() => progress(rows), [rows]);
-  const runner = useAnalysisRunner(mode === "search" && counts.pending > 0, refresh);
+  const runner = useAnalysisRunner(counts.pending > 0, refresh);
 
   const visible = useMemo(() => {
     const kept = showDismissed || mode === "selection" ? rows : rows.filter((row) => row.status !== "dismissed");
@@ -118,11 +118,11 @@ export default function RankingTable({ rows, mode }: { rows: RankingRow[]; mode:
 
   return (
     <div>
-      {mode === "search" && runner.interrupted ? (
+      {runner.interrupted ? (
         <div className="mb-5">
-          <ErrorState message="L'analyse s'est interrompue." onRetry={runner.resume} />
+          <ErrorState message={runner.interrupted} onRetry={runner.resume} />
         </div>
-      ) : mode === "search" && counts.pending > 0 ? (
+      ) : counts.pending > 0 ? (
         <p role="status" className="mb-5 rounded-xl2 border border-sky/40 bg-sky/10 px-5 py-3 text-sm text-white">
           Analyse en cours — gardez cette page ouverte. {plural(counts.pending, "commerce restant", "commerces restants")}.
         </p>

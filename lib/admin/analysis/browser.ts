@@ -23,7 +23,9 @@ export function isPrivateHost(hostname: string): boolean {
   return !host.includes(".");
 }
 
-function parsePublicUrl(raw: string, allowPrivateHosts: boolean): URL | null {
+type HostCheck = (hostname: string) => boolean;
+
+function parsePublicUrl(raw: string, isBlockedHost: HostCheck): URL | null {
   let url: URL;
   try {
     url = new URL(raw);
@@ -31,9 +33,11 @@ function parsePublicUrl(raw: string, allowPrivateHosts: boolean): URL | null {
     return null;
   }
   if (url.protocol !== "http:" && url.protocol !== "https:") return null;
-  if (!allowPrivateHosts && isPrivateHost(url.hostname)) return null;
+  if (isBlockedHost(url.hostname)) return null;
   return url;
 }
+
+const isAllowedUrl = (url: string, isBlockedHost: HostCheck) => /^(data|blob|about):/.test(url) || parsePublicUrl(url, isBlockedHost) !== null;
 
 async function launchBrowser(): Promise<Browser> {
   const { chromium } = await import("playwright-core");
@@ -48,12 +52,23 @@ async function launchBrowser(): Promise<Browser> {
 type Failure = Extract<CaptureResult, { ok: false }>;
 const failure = (reason: CaptureFailure, detail: string, finalUrl: string | null = null): Failure => ({ ok: false, reason, detail, finalUrl });
 
-async function openPage(context: BrowserContext, url: string): Promise<{ page: Page; status: number | undefined } | Failure> {
+async function openPage(context: BrowserContext, url: string, isBlockedHost: HostCheck): Promise<{ page: Page; status: number | undefined } | Failure> {
   const page = await context.newPage();
+  // The route guard is not consulted for the hops of a redirect, so every address a document
+  // passed through or ended on (frames included) is checked here, before anything is read.
+  const visited: string[] = [];
+  page.on("request", (request) => {
+    if (request.isNavigationRequest()) visited.push(request.url());
+  });
   try {
     const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: PAGE_TIMEOUT_MS });
     await page.waitForLoadState("load", { timeout: PAGE_TIMEOUT_MS / 2 }).catch(() => {});
     await page.waitForTimeout(SETTLE_MS);
+    const addresses = [...visited, ...page.frames().map((frame) => frame.url())];
+    if (addresses.some((address) => address !== "" && !isAllowedUrl(address, isBlockedHost))) {
+      await page.close().catch(() => {});
+      return failure("other", "Redirection vers une adresse privée refusée.");
+    }
     return { page, status: response?.status() };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -70,19 +85,19 @@ async function shoot(page: Page, width: number): Promise<{ top: Uint8Array; full
   return { top, full };
 }
 
-async function captureOnce(browser: Browser, url: string, allowPrivateHosts: boolean): Promise<CaptureResult> {
+async function captureOnce(browser: Browser, url: string, isBlockedHost: HostCheck): Promise<CaptureResult> {
   const guard = async (context: BrowserContext) => {
     // A public page must not make this browser reach into a private network, by redirect or by resource.
     await context.route("**/*", (route) => {
-      const target = parsePublicUrl(route.request().url(), allowPrivateHosts);
-      return target || /^(data|blob|about):/.test(route.request().url()) ? route.continue() : route.abort("blockedbyclient");
+      const url = route.request().url();
+      return isAllowedUrl(url, isBlockedHost) ? route.continue() : route.abort("blockedbyclient");
     });
   };
 
   const desktop = await browser.newContext({ viewport: VIEWPORT_DESKTOP, userAgent: USER_AGENT_DESKTOP, locale: "fr-FR", acceptDownloads: false });
   try {
     await guard(desktop);
-    const opened = await openPage(desktop, url);
+    const opened = await openPage(desktop, url, isBlockedHost);
     if ("ok" in opened) return opened;
     const { page, status } = opened;
 
@@ -109,7 +124,7 @@ async function captureOnce(browser: Browser, url: string, allowPrivateHosts: boo
     });
     try {
       await guard(mobile);
-      const openedMobile = await openPage(mobile, finalUrl);
+      const openedMobile = await openPage(mobile, finalUrl, isBlockedHost);
       if ("ok" in openedMobile) return { ...openedMobile, finalUrl };
       const mobilePage = openedMobile.page;
       // A page with no mobile layout either overflows sideways or is laid out wide and shown zoomed out:
@@ -146,17 +161,17 @@ const RETRYABLE: CaptureFailure[] = ["dns", "http5xx", "timeout"];
  * Loads a business's home page as a desktop and as a phone and returns screenshots and facts.
  * It reads one page, fills no form, downloads nothing, and gives a failing site a second try.
  */
-export function createCapturePage(opts: { allowPrivateHosts?: boolean } = {}): CapturePage {
-  const allowPrivateHosts = opts.allowPrivateHosts ?? false;
+export function createCapturePage(opts: { allowPrivateHosts?: boolean; isBlockedHost?: HostCheck } = {}): CapturePage {
+  const isBlockedHost: HostCheck = opts.isBlockedHost ?? (opts.allowPrivateHosts ? () => false : isPrivateHost);
   return async (rawUrl) => {
-    const url = parsePublicUrl(rawUrl, allowPrivateHosts);
+    const url = parsePublicUrl(rawUrl, isBlockedHost);
     if (!url) return failure("other", "Adresse non analysable.");
 
     let browser: Browser | undefined;
     try {
       browser = await launchBrowser();
-      let result = await captureOnce(browser, url.href, allowPrivateHosts);
-      if (!result.ok && RETRYABLE.includes(result.reason)) result = await captureOnce(browser, url.href, allowPrivateHosts);
+      let result = await captureOnce(browser, url.href, isBlockedHost);
+      if (!result.ok && RETRYABLE.includes(result.reason)) result = await captureOnce(browser, url.href, isBlockedHost);
       return result;
     } catch (error) {
       return failure("other", (error instanceof Error ? error.message : String(error)).split("\n")[0].slice(0, 200));
