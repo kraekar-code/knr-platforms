@@ -29,3 +29,19 @@ export const ADMIN_ERROR_STATUS: Record<AdminErrorCode, number> = {
   unauthorized: 401,
   rate_limited: 429,
 };
+
+/** What the interface tells the owner for each expected failure. */
+export const ERROR_MESSAGES: Record<AdminErrorCode, string> = {
+  google_key_missing: "La clé Google Maps n'est pas configurée. Ajoutez GOOGLE_MAPS_API_KEY dans les variables d'environnement Vercel.",
+  google_denied: "Google a refusé la clé. Vérifiez que Places API (New) et Geocoding API sont activées et que la facturation est active.",
+  google_quota: "Le quota Google est atteint. Réessayez plus tard ou relevez le quota dans Google Cloud.",
+  place_not_found: "Lieu introuvable. Essayez un code postal ou le nom complet de la ville.",
+  no_results: "Aucun commerce trouvé. Élargissez le rayon ou changez le type de commerce.",
+  invalid_input: "Vérifiez le lieu, le rayon et le type de commerce.",
+  unauthorized: "Votre session a expiré. Reconnectez-vous.",
+  rate_limited: "Trop de tentatives. Réessayez dans quelques minutes.",
+};
+
+export function adminError(code: AdminErrorCode): AdminError {
+  return new AdminError(code, ERROR_MESSAGES[code]);
+}
