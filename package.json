@@ -12,8 +12,10 @@
     "db:migrate": "node --env-file-if-exists=.env.local node_modules/drizzle-kit/bin.cjs migrate"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "@neondatabase/serverless": "^1.2.2",
     "@sparticuz/chromium": "^158.0.0",
+    "@vercel/blob": "^2.9.0",
     "drizzle-orm": "^0.45.4",
     "jose": "^6.2.19",
     "lucide-react": "^0.555.0",
@@ -34,5 +36,10 @@
     "tailwindcss": "^4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@vercel/cli-config": {
+      "zod": "$zod"
+    }
   }
 }
