@@ -3,15 +3,16 @@ import { site } from "./site";
 /**
  * Privacy policy shown on /privacy.
  *
- * Written from what the site does today: static pages, no app/api routes, no
- * analytics or tracking package, no cookies, fonts self-hosted by next/font, and a
- * contact form that only builds a mailto: link. If any of that changes (a backend,
- * an emailing service, analytics, an embedded video player), list the new processing
- * here with its retention period.
+ * Written from what the site does today. The public pages are static: no analytics or
+ * tracking package, no cookies, fonts self-hosted by next/font, and a contact form that
+ * only builds a mailto: link. The private back office under /admin (login, database,
+ * app/api/admin routes) is described in the "back-office" section. If any of that
+ * changes (an emailing service, analytics, an embedded video player, outreach to the
+ * businesses listed in the back office), list the new processing here with its
+ * retention period.
  *
- * The "third-parties" section records a source audit of external services: hosting
- * (Vercel), Google Fonts self-hosted by next/font, no analytics/pixel/consent script,
- * no middleware.ts or .env.example. Update it whenever one of those changes.
+ * The "third-parties" section records a source audit of external services. Update it
+ * whenever one of them changes.
  */
 
 export type PrivacySection = {
@@ -22,7 +23,7 @@ export type PrivacySection = {
 };
 
 export const privacy = {
-  updated: "2026-10-13",
+  updated: "2026-12-02",
   intro: `This page explains what personal data ${site.name} handles when you visit ${site.url.replace("https://", "")} or contact us, and the rights you have over it under the GDPR and the ePrivacy rules.`,
   sections: [
     {
@@ -34,11 +35,11 @@ export const privacy = {
     },
     {
       id: "no-collection",
-      title: "What this website collects: nothing",
+      title: "What this website collects from visitors: nothing",
       paragraphs: [
-        "This website has no server-side data collection: it is made of static pages, it has no backend, no database and no API that receives what you type.",
-        "This website uses no cookies and no trackers: no analytics, no advertising or social media pixels, no fingerprinting, and nothing stored in your browser. Fonts are served from our own domain, so loading a page does not contact a third-party font service.",
-        "Because no cookie or tracker is used, there is no cookie banner to accept or refuse.",
+        "The public pages collect nothing about you: they are static pages, and no form on them sends what you type to a server.",
+        "The public pages use no cookies and no trackers: no analytics, no advertising or social media pixels, no fingerprinting, and nothing stored in your browser. Fonts are served from our own domain, so loading a page does not contact a third-party font service.",
+        "Because no cookie or tracker is used on the public pages, there is no cookie banner to accept or refuse. The only cookie this site can set is the sign-in cookie of our private back office, which is set only for our own team after signing in.",
       ],
     },
     {
@@ -51,7 +52,24 @@ export const privacy = {
         "Hosting and delivery (Vercel): the site is hosted and delivered by Vercel, which acts as our hosting and content delivery network (CDN) provider. Like any web host, Vercel's servers receive the technical data your browser sends with each request (IP address, browser user agent, requested page and time) in order to deliver the page, and may keep it briefly in server logs for security and operation. Images on the site are also optimised and served by this host, from our own domain; no external image domain is configured.",
         "Google Fonts (Sora and Inter), self-hosted: both typefaces are loaded with next/font/google, which downloads the font files once when the site is built and serves them from our own domain. Your browser makes no request to fonts.googleapis.com or fonts.gstatic.com, so Google receives no data about your visit.",
         "Analytics, tracking pixels and consent managers: none found. No analytics script, tracking or advertising pixel, or consent-manager script is present in app/layout.tsx, next.config.ts, lib/site.ts or the components/ folder, nor in the pages under app/.",
-        "Middleware and environment-based scripts: none exists in the repository. There is no middleware.ts and no .env.example file, so no script is injected into pages by middleware or through environment settings.",
+        "Scripts injected into pages: none. The only request filter in the repository (proxy.ts) redirects signed-out requests away from the private back office; it adds nothing to the public pages.",
+        "Services used by the private back office only, never when you browse the public pages: a database (Neon) and a file store (Vercel Blob) hosted in the European Union, Google Maps Platform to look up businesses, and Anthropic to assess website screenshots. See the next section.",
+      ],
+    },
+    {
+      id: "back-office",
+      title: "Our prospecting back office",
+      paragraphs: [
+        `${site.name} uses a private tool, reserved for its own team, to find local businesses whose website could be redesigned and to offer them our services. If you run a business, here is what it may hold about it.`,
+      ],
+      items: [
+        "Data: the public listing of the business on Google Maps (name, address, phone number, website address, rating and number of reviews), screenshots of the public home page of its website, and our assessment of that website's design and content. We do not collect anything about the visitors or customers of the business.",
+        "Sources: Google Maps Platform, and the business's own public website.",
+        "Purpose: decide which businesses to contact about a website redesign, and prepare a proposal.",
+        "Legal basis: our legitimate interest in offering our services to businesses, about their professional activity.",
+        "Recipients: only the KNR Platforms team. Screenshots and page text are sent to Anthropic, our AI provider, to produce the assessment; nothing is sold or shared for any other purpose.",
+        "Retention: a listing we have not retained is deleted 30 days after it was last fetched, with its screenshots and assessment. A listing we have retained for a proposal is kept until the proposal is closed, and at most 3 years after our last contact.",
+        `Removal: write to ${site.email} and we delete everything we hold about your business and stop contacting you.`,
       ],
     },
     {
@@ -86,7 +104,7 @@ export const privacy = {
       id: "rights",
       title: "Your rights",
       paragraphs: [
-        `For the emails you send us, you can at any time ask to access, correct or delete your data, restrict or object to its use, or receive it in a portable format. Write to ${site.email}; we reply within one month.`,
+        `For the emails you send us, and for the business data held in our back office, you can at any time ask to access, correct or delete your data, restrict or object to its use, or receive it in a portable format. Write to ${site.email}; we reply within one month.`,
         "If you think your rights are not respected, you can lodge a complaint with the data protection authority of your country (in France, the CNIL, www.cnil.fr).",
       ],
     },
