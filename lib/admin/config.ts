@@ -90,3 +90,10 @@ export const PRICES_USD = {
   /** One judged website: about 7,000 input tokens (two screenshots and the page text) and 1,500 output tokens. */
   analysis: 0.03,
 };
+
+/**
+ * Google Maps Platform terms allow caching a place's coordinates for 30 consecutive days at most.
+ * Past that age, a business that is not in the selection is deleted; running the search again
+ * fetches it afresh.
+ */
+export const GOOGLE_DATA_TTL_DAYS = 30;

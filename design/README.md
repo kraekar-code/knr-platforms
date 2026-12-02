@@ -110,6 +110,23 @@ The `@theme` block defines no shadow tokens. The shadows in use are arbitrary va
 - `.noise`: a fractal-noise SVG overlay at `opacity: 0.045`, `mix-blend-mode: overlay`.
 - `.spotlight`: a 600px radial light of `rgba(47, 139, 255, 0.09)` that follows the cursor.
 
+## Back office (`components/admin/`)
+
+The back office is a working tool, not a showcase: same tokens, none of the motion.
+
+- Shared class strings live in `components/admin/styles.ts` (`labelClass`, `fieldClass`,
+  `primaryButtonClass`, `ghostButtonClass`, `panelClass`). Use them instead of new one-off classes.
+- Layout: a plain top bar (`AdminNav`, `bg-ink-2`, bottom border), then `mx-auto max-w-6xl px-4 sm:px-6`.
+  No floating nav, no `Reveal`, no spotlight.
+- One primary (white, `rounded-full`) action per screen; everything else is a ghost button.
+- Colour is state only: `coral` for a high redesign score or a failure, `amber` for a middling score or a
+  warning, `mint` for good, `sky` for progress and the current selection. Neutral text is `fog` / `mist`.
+- `EmptyState` and `ErrorState` (`states.tsx`) are the only empty and error patterns. An error says what
+  failed and offers the next step.
+- Lists become cards under `md`; tables are never scrolled sideways. Touch targets are at least 44 px.
+- The business sheet is a native modal `<dialog>` pinned to the right, full width on phones.
+- Copy is French, with visible labels on every field.
+
 ## Component conventions (`components/`)
 
 ### Sections

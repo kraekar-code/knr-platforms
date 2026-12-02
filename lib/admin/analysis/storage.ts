@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { get, put } from "@vercel/blob";
+import { del, get, put } from "@vercel/blob";
 import type { Screenshots } from "./types";
 
 export const CAPTURE_NAMES = ["desktopTop", "desktopFull", "mobileTop", "mobileFull"] as const;
@@ -13,6 +13,7 @@ export type CaptureStore = {
   /** Stores the four captures of an analysis and returns their storage keys. */
   save(analysisId: string, shots: Screenshots): Promise<Record<CaptureName, string>>;
   read(key: string): Promise<{ body: ReadableStream | Uint8Array; contentType: string } | null>;
+  remove(keys: string[]): Promise<void>;
 };
 
 const CONTENT_TYPE = "image/jpeg";
@@ -48,6 +49,9 @@ export const blobStore: CaptureStore = {
     if (!found || found.statusCode !== 200) return null;
     return { body: found.stream, contentType: found.blob.contentType };
   },
+  async remove(keys) {
+    if (keys.length > 0) await del(keys);
+  },
 };
 
 export function memoryStore(): CaptureStore {
@@ -57,6 +61,9 @@ export function memoryStore(): CaptureStore {
     async read(key) {
       const body = files.get(key);
       return body ? { body, contentType: CONTENT_TYPE } : null;
+    },
+    async remove(keys) {
+      for (const key of keys) files.delete(key);
     },
   };
 }
