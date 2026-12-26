@@ -152,7 +152,7 @@ The `@theme` block defines no shadow tokens. The shadows in use are arbitrary va
 - **Glass panel** (`Contact` form): `glass rounded-xl3 p-6 sm:p-8`.
 - **Light card** (`Services`): `rounded-xl3 border border-carbon/10 bg-white p-8 sm:p-10` with the shadow
   listed above. Its icon tile is `size-12 rounded-2xl bg-carbon text-white`.
-- **Screenshot** (`KairenShowcase`): `rounded-2xl border border-white/10 bg-ink-2` around a real screen of the
+- **Screenshot** (`KairenShowcase`, `CouacStreetShowcase`): `rounded-2xl border border-white/10 bg-ink-2` around a real screen of the
   product, never cropped on its sides. Its caption sits below, outside any card.
 - **`TiltCard`**: a wrapper that tilts in 3D toward the pointer (`intensity` 8 by default, spring
   `stiffness: 180, damping: 20`, perspective 1200) and shows a white sheen at 8% that follows the pointer.
@@ -162,7 +162,7 @@ The `@theme` block defines no shadow tokens. The shadows in use are arbitrary va
 - A fixed, floating pill: `fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6`, with a
   `glass-light mx-auto max-w-7xl rounded-full px-4 py-2.5 sm:px-6` bar inside. It slides in from `y: -40`
   on load.
-- The logo is `/logo.png` at `h-7`, followed by "KNR Platforms" in `font-display text-sm font-semibold` from `sm`.
+- The logo is `/logo.png` at `h-7`, followed by "KNR Platforms" in `font-display text-sm font-semibold` from `sm`, except between `md` and `lg`, where the links need the room.
 - Links are `nav-link text-sm font-medium text-carbon/70`. On hover and when `aria-current="page"`, a 1px
   sky → amber underline grows from the left (`0.4s`, expo ease).
 - The shadow deepens once the page scrolls past 24px.

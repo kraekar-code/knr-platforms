@@ -1,6 +1,6 @@
 # KNR Platforms — website
 
-Website for KNR Platforms: our own AI-powered platforms open to the public (Lumarcs, Veyra, Kairen, FlipLab) and custom apps and platforms built for clients.
+Website for KNR Platforms: our own AI-powered platforms open to the public (Lumarcs, Veyra, Kairen, FlipLab), our serious game Couac Street, and custom apps and platforms built for clients.
 
 It is a standalone Next.js app. It used to live in the `knr-platforms/` folder of the [KNR Studio repository](https://github.com/kraekar-code/knr-studio), whose history for that folder this repository keeps; the two sites share no code.
 
@@ -34,6 +34,7 @@ npm run typecheck  # TypeScript only
 | Animated app mockups (Kairen, Veyra) | `components/AppMockups.tsx` |
 | Animated illustrations (Lumarcs, FlipLab) | `components/ProductVisuals.tsx` |
 | Kairen section: copy and links / screenshots | `kairenShowcase` in `lib/site.ts` / `public/kairen/` |
+| Couac Street section: copy and links / screenshots | `couacStreetShowcase` in `lib/site.ts` / `public/couac-street/` |
 | Logo (transparent) | `public/logo.png` |
 | Favicon (picked up automatically by Next.js) | `app/icon.png` |
 

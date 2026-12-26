@@ -40,12 +40,12 @@ export default function Nav() {
       >
         <Link href="/" className="flex items-center gap-3" aria-label={`${site.name} home`}>
           <Image src="/logo.png" alt="" width={990} height={500} priority className="h-7 w-auto" />
-          <span className="hidden font-display text-sm font-semibold tracking-wide text-carbon sm:block">
+          <span className="hidden font-display text-sm font-semibold tracking-wide text-carbon sm:block md:hidden lg:block">
             KNR <span className="text-carbon/55">Platforms</span>
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-5 whitespace-nowrap md:flex lg:gap-8">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -61,7 +61,7 @@ export default function Nav() {
         <div className="flex items-center gap-2">
           <a
             href="#contact"
-            className="hidden min-h-10 items-center rounded-full bg-carbon px-5 text-sm font-semibold text-white transition hover:bg-blue md:inline-flex"
+            className="hidden min-h-10 items-center whitespace-nowrap rounded-full bg-carbon px-5 text-sm font-semibold text-white transition hover:bg-blue md:inline-flex"
           >
             Let&apos;s talk
           </a>

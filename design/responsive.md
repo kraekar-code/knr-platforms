@@ -36,8 +36,8 @@ The header is the same at every width: fixed to the top (`fixed inset-x-0 top-0 
 
 ### Desktop: `md` and up (≥ 768px)
 
-- The primary links (`Platforms`, `Custom apps`, `Process`, `FAQ`, from `nav` in `lib/site.ts`) appear
-  in the bar: `hidden … md:flex`, `gap-8`, `text-sm font-medium`.
+- The primary links (`Platforms`, `Kairen`, `Games`, `Custom apps`, `Process`, `FAQ`, from `nav` in `lib/site.ts`) appear
+  in the bar: `hidden … md:flex`, `gap-5` then `lg:gap-8`, `text-sm font-medium`.
 - Hovered links and the current page (`aria-current="page"`) get an animated sky → amber underline (`.nav-link`).
 - The "Let's talk" button (`bg-carbon text-white rounded-full px-5`, `min-h-10`) shows on the right
   (`hidden … md:inline-flex`) and turns `blue` on hover.
@@ -48,7 +48,7 @@ The header is the same at every width: fixed to the top (`fixed inset-x-0 top-0 
 - Links and the "Let's talk" button are hidden from the bar. A burger toggle takes their place on
   the right: a `size-11` (44px) round button with `Menu` / `X` icons (`size-5`), `aria-expanded`,
   `aria-controls="mobile-menu"` and a label that switches between "Open menu" and "Close menu".
-- Below `sm` (< 640px) only the logo shows. The "KNR Platforms" wordmark appears from `sm` (`hidden sm:block`).
+- Below `sm` (< 640px) only the logo shows. The "KNR Platforms" wordmark appears from `sm` and gives its room to the links between `md` and `lg` (`hidden sm:block md:hidden lg:block`).
 - Opening the menu reveals a panel under the bar (`#mobile-menu`): `rounded-3xl border border-carbon/10
   bg-paper p-3`. It fades and scales in from `y: -12, scale: 0.98` over 0.3s, and its links enter
   one by one with a 0.05s stagger.
