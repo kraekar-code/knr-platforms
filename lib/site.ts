@@ -101,6 +101,12 @@ export const kairenShowcase = {
   repository: "https://github.com/kraekar-code/kairen-os",
   setupGuide: "https://github.com/kraekar-code/kairen-os/blob/main/docs/getting-started.md",
   lead: "Say what you want built: a SaaS, a mobile app, an API, a website. AI agents write the spec, the code and the tests, then review and merge, on all your projects at once. The code is public, and you run it on your own accounts.",
+  /** The film, made twice: wide, and tall for phones. The dialogue is written on the picture. */
+  film: {
+    label: "Kairen in 45 seconds: an idea for a booking app, told to Veqi, becomes a plan, three missions built in parallel and an app online.",
+    wide: { src: "/kairen/film-landscape.mp4", poster: "/kairen/film-landscape.webp" },
+    tall: { src: "/kairen/film-portrait.mp4", poster: "/kairen/film-portrait.webp" },
+  },
   main: {
     src: "/kairen/dashboard.webp",
     width: 1800,
