@@ -2,6 +2,7 @@ import Contact from "@/components/Contact";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
+import KairenShowcase from "@/components/KairenShowcase";
 import Marquee from "@/components/Marquee";
 import Nav from "@/components/Nav";
 import Process from "@/components/Process";
@@ -22,6 +23,7 @@ export default function Home() {
         <Hero />
         <Marquee />
         <Products />
+        <KairenShowcase />
         <Services
           eyebrow="For our clients"
           title={platformServices.title}

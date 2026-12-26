@@ -152,6 +152,8 @@ The `@theme` block defines no shadow tokens. The shadows in use are arbitrary va
 - **Glass panel** (`Contact` form): `glass rounded-xl3 p-6 sm:p-8`.
 - **Light card** (`Services`): `rounded-xl3 border border-carbon/10 bg-white p-8 sm:p-10` with the shadow
   listed above. Its icon tile is `size-12 rounded-2xl bg-carbon text-white`.
+- **Screenshot** (`KairenShowcase`): `rounded-2xl border border-white/10 bg-ink-2` around a real screen of the
+  product, never cropped on its sides. Its caption sits below, outside any card.
 - **`TiltCard`**: a wrapper that tilts in 3D toward the pointer (`intensity` 8 by default, spring
   `stiffness: 180, damping: 20`, perspective 1200) and shows a white sheen at 8% that follows the pointer.
 
