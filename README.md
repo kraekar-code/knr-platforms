@@ -33,6 +33,7 @@ npm run typecheck  # TypeScript only
 | Sections | `components/*.tsx` |
 | Animated app mockups (Kairen, Veyra) | `components/AppMockups.tsx` |
 | Animated illustrations (Lumarcs, FlipLab) | `components/ProductVisuals.tsx` |
+| Kairen section: copy and links / screenshots | `kairenShowcase` in `lib/site.ts` / `public/kairen/` |
 | Logo (transparent) | `public/logo.png` |
 | Favicon (picked up automatically by Next.js) | `app/icon.png` |
 

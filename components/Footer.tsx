@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { products, site } from "@/lib/site";
+import { kairenShowcase, products, site } from "@/lib/site";
 
 const company = [
   { label: "Vision", href: "/#vision" },
@@ -27,7 +27,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2">
             {products.map((p) => (
               <li key={p.id}>
-                <Link href="/#products" className="text-sm text-mist transition hover:text-white">
+                <Link href={p.id === "kairen" ? "/#kairen" : "/#products"} className="text-sm text-mist transition hover:text-white">
                   {p.name}
                 </Link>
               </li>
@@ -52,6 +52,11 @@ export default function Footer() {
             <li>
               <a href="#contact" className="text-sm text-mist transition hover:text-white">
                 Contact
+              </a>
+            </li>
+            <li>
+              <a href={kairenShowcase.repository} className="text-sm text-mist transition hover:text-white">
+                Kairen on GitHub
               </a>
             </li>
           </ul>

@@ -10,6 +10,7 @@ export const site = {
 
 export const nav = [
   { label: "Platforms", href: "/#products" },
+  { label: "Kairen", href: "/#kairen" },
   { label: "Custom apps", href: "/#services" },
   { label: "Process", href: "/#process" },
   { label: "FAQ", href: "/#faq" },
@@ -94,6 +95,58 @@ export const products: Product[] = [
   },
 ];
 
+/** The Kairen section: its public code and the screens of its demo, which shows invented apps. */
+export const kairenShowcase = {
+  repository: "https://github.com/kraekar-code/kairen-os",
+  setupGuide: "https://github.com/kraekar-code/kairen-os/blob/main/docs/getting-started.md",
+  lead: "Say what you want built: a SaaS, a mobile app, an API, a website. AI agents write the spec, the code and the tests, then review and merge, on all your projects at once. The code is public, and you run it on your own accounts.",
+  main: {
+    src: "/kairen/dashboard.webp",
+    width: 1800,
+    height: 1125,
+    alt: "The Kairen dashboard: four projects, thirteen missions running, the branches of each project and the AI cost of the week.",
+  },
+  screens: [
+    {
+      title: "Autopilot, or step by step",
+      text: "Choose for each mission: approve every step, build it yourself in Claude Code, or let the agents take it all the way.",
+      src: "/kairen/mission.webp",
+      width: 1800,
+      height: 1125,
+      alt: "A mission on autopilot: the specification is done and the developer agent is adding Stripe subscriptions.",
+    },
+    {
+      title: "You keep the decisions",
+      text: "Merging, releasing, choosing between two options: Kairen stops and asks when it is your call.",
+      src: "/kairen/decisions.webp",
+      width: 1800,
+      height: 1125,
+      alt: "A project's overview: a release to publish and a pull request to merge wait for the owner.",
+    },
+    {
+      title: "Or just talk to Veqi",
+      text: "The voice assistant knows every project and drafts the next mission while you speak.",
+      src: "/kairen/veqi.webp",
+      width: 1800,
+      height: 1125,
+      alt: "A spoken conversation with Veqi, which proposes a mission.",
+    },
+    {
+      title: "A full team of agents",
+      text: "Product owner, designer, developer, QA, reviewer: each role is an agent, and you choose its model.",
+      src: "/kairen/agents.webp",
+      width: 1800,
+      height: 1438,
+      alt: "The team of agents, with each one's role, model and current work.",
+    },
+  ],
+  facts: [
+    { title: "Your accounts, your code", text: "Kairen works in your own GitHub repositories." },
+    { title: "Your Claude plan or an API key", text: "You decide what the agents run on." },
+    { title: "Free for noncommercial use", text: "Using it for a business needs a commercial license: write to us." },
+  ],
+};
+
 /** What we build for clients, beyond our own products. */
 export const platformServices = {
   title: "Apps and platforms built for you",
@@ -120,6 +173,10 @@ export const platformFaqs = [
   {
     q: "Can we use your platforms without a project with you?",
     a: "Yes. Lumarcs, Veyra, Kairen and FlipLab are standalone products, open to businesses and individuals.",
+  },
+  {
+    q: "Can I use Kairen's code?",
+    a: "Yes. The code is public on GitHub, and free for any noncommercial purpose: personal projects, study, research, charities and schools. To use it for a business or sell a service based on it, write to us for a commercial license.",
   },
   {
     q: "Do you build apps for clients?",
