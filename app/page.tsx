@@ -1,4 +1,5 @@
 import Contact from "@/components/Contact";
+import CouacStreetShowcase from "@/components/CouacStreetShowcase";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
@@ -24,6 +25,7 @@ export default function Home() {
         <Marquee />
         <Products />
         <KairenShowcase />
+        <CouacStreetShowcase />
         <Services
           eyebrow="For our clients"
           title={platformServices.title}

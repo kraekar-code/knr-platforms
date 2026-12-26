@@ -67,7 +67,7 @@ export default function Hero() {
           transition={{ delay: 1.3, duration: 0.8 }}
           className="mt-5 text-xs font-medium uppercase tracking-[0.25em] text-mist"
         >
-          Lumarcs · Veyra · Kairen · FlipLab · Custom apps
+          Lumarcs · Veyra · Kairen · FlipLab · Couac Street · Custom apps
         </motion.p>
       </div>
 
