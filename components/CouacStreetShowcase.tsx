@@ -9,7 +9,7 @@ const frame = "overflow-hidden rounded-2xl border border-white/10 bg-ink-2";
 
 /** Couac Street's own section: real screens of the board game and the way to its public code. */
 export default function CouacStreetShowcase() {
-  const { repository, status, lead, main, phones, screens, facts } = couacStreetShowcase;
+  const { repository, play, lead, main, phones, screens, facts } = couacStreetShowcase;
   return (
     <section id="couac-street" className="relative border-t border-white/8 py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -23,17 +23,16 @@ export default function CouacStreetShowcase() {
           lead={lead}
         />
         <Reveal delay={0.24} className="mt-8 flex flex-wrap items-center gap-4">
-          <MagneticButton href={repository}>
-            Get the code on GitHub
+          <MagneticButton href={play}>
+            Play Couac Street
             <ArrowUpRight className="size-4" aria-hidden />
+          </MagneticButton>
+          <MagneticButton href={repository} variant="ghost">
+            See the code on GitHub
           </MagneticButton>
           <MagneticButton href="#contact" variant="ghost">
             Ask us for a game
           </MagneticButton>
-          <p className="flex items-center gap-2 text-sm font-medium text-white">
-            <span className="size-1.5 rounded-full bg-amber" aria-hidden />
-            {status}
-          </p>
         </Reveal>
 
         <Reveal className={`mt-14 ${frame}`}>
