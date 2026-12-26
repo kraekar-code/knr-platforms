@@ -9,7 +9,7 @@ const frame = "overflow-hidden rounded-2xl border border-white/10 bg-ink-2";
 
 /** Kairen's own section: real screens of its demo and the way to its public code. */
 export default function KairenShowcase() {
-  const { repository, setupGuide, lead, main, screens, facts } = kairenShowcase;
+  const { repository, setupGuide, lead, film, main, screens, facts } = kairenShowcase;
   return (
     <section id="kairen" className="relative border-t border-white/8 py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -32,7 +32,13 @@ export default function KairenShowcase() {
           </MagneticButton>
         </Reveal>
 
-        <Reveal className={`mt-14 ${frame}`}>
+        {/* Nothing of a film is downloaded before it is played, so the hidden one costs nothing. */}
+        <Reveal className="mt-14">
+          <video controls playsInline preload="none" aria-label={film.label} poster={film.wide.poster} src={film.wide.src} className={`hidden aspect-video w-full md:block ${frame}`} />
+          <video controls playsInline preload="none" aria-label={film.label} poster={film.tall.poster} src={film.tall.src} className={`mx-auto aspect-[9/16] w-full max-w-sm md:hidden ${frame}`} />
+        </Reveal>
+
+        <Reveal className={`mt-8 ${frame}`}>
           <Image src={main.src} alt={main.alt} width={main.width} height={main.height} sizes="(min-width: 80rem) 1232px, 100vw" className="h-auto w-full" />
         </Reveal>
 
@@ -56,7 +62,7 @@ export default function KairenShowcase() {
             </li>
           ))}
         </ul>
-        <p className="mt-10 text-xs text-mist">Real screens of Kairen, with demo data and invented apps.</p>
+        <p className="mt-10 text-xs text-mist">Real screens of Kairen, with demo data and invented apps. The booking app at the end of the film is drawn.</p>
       </div>
     </section>
   );
