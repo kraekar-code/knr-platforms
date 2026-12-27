@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { couacStreetShowcase, kairenShowcase, products, site } from "@/lib/site";
+import { kairenShowcase, products, site } from "@/lib/site";
 
 const company = [
   { label: "Vision", href: "/#vision" },
@@ -62,11 +62,6 @@ export default function Footer() {
             <li>
               <a href={kairenShowcase.repository} className="text-sm text-mist transition hover:text-white">
                 Kairen on GitHub
-              </a>
-            </li>
-            <li>
-              <a href={couacStreetShowcase.repository} className="text-sm text-mist transition hover:text-white">
-                Couac Street on GitHub
               </a>
             </li>
           </ul>

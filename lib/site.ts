@@ -154,9 +154,8 @@ export const kairenShowcase = {
   ],
 };
 
-/** The Couac Street section: a serious game, its public code and real screens of it. */
+/** The Couac Street section: a serious game and real screens of it. */
 export const couacStreetShowcase = {
-  repository: "https://github.com/kraekar-code/Quack-Street",
   play: "https://couacstreet.com/?lang=en",
   lead: "We make board games too. In Couac Street, the pond is on the TV and everyone plays in secret on their phone. You buy shares in the windmill, the bakery and the ice cream stand, prices climb, prices crash, and the richest duck wins. Along the way, you learn what a share, a dividend, an index fund and a crash are.",
   main: {
@@ -201,7 +200,7 @@ export const couacStreetShowcase = {
   ],
   facts: [
     { title: "Together or alone", text: "2 to 4 players, or solo against the computer. Ages 10 and up, 10 to 45 minutes, in English and French." },
-    { title: "Nothing to install", text: "Open couacstreet.com and play. The code is public on GitHub, free for noncommercial use." },
+    { title: "Nothing to install", text: "Open couacstreet.com on the TV or on your phone, and play." },
     { title: "A game for your own subject", text: "Training, onboarding, awareness: we design and build serious games for clients. Write to us." },
   ],
 };
@@ -240,7 +239,7 @@ export const platformFaqs = [
   },
   {
     q: "Do you make games too?",
-    a: "Yes. Couac Street, our board game about investing, is played on a TV and phones, or solo, at couacstreet.com. Its code is public on GitHub, free for noncommercial use. We also design serious games for clients, to teach a subject by playing.",
+    a: "Yes. Couac Street, our board game about investing, is played on a TV and phones, or solo, at couacstreet.com. We also design serious games for clients, to teach a subject by playing.",
   },
   {
     q: "Do you build apps for clients?",
