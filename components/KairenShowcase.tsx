@@ -62,7 +62,7 @@ export default function KairenShowcase() {
             </li>
           ))}
         </ul>
-        <p className="mt-10 text-xs text-mist">Real screens of Kairen, with demo data and invented apps. The booking app at the end of the film is drawn.</p>
+        <p className="mt-10 text-xs text-mist">Real screens of Kairen, with demo data and invented apps. The booking app, in the film and in QA&apos;s pictures, is drawn.</p>
       </div>
     </section>
   );
