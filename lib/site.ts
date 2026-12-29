@@ -312,7 +312,7 @@ export const myloriaShowcase = {
     {
       title: "All of France, in 3D",
       text: "Thirty-five squares, eight cities and a mountain pass, from Brest to Paris.",
-      src: "/myloria/map.webp",
+      src: "/myloria/france.webp",
       width: 1920,
       height: 1080,
       alt: "France seen from above in low-poly 3D, with the road and its cities: Brest, Nantes, Bordeaux, Avignon, Grenoble, Strasbourg and Paris.",
