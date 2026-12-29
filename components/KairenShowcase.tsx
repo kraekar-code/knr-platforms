@@ -39,7 +39,7 @@ export default function KairenShowcase() {
         <MainScreen shot={main} className="mt-8" />
 
         <ScreenGrid screens={screens} columns={2} className="mt-12" />
-        <Facts facts={facts} note="Real screens of Kairen, with demo data and invented apps. The booking app at the end of the film is drawn." />
+        <Facts facts={facts} note="Real screens of Kairen, with demo data and invented apps. The booking app, in the film and in QA's pictures, is drawn." />
       </div>
     </section>
   );

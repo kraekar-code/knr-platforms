@@ -121,7 +121,7 @@ export const products: Product[] = [
     description:
       "An AI engineering control center that lets one person run a team of AI agents across several software projects. Each request becomes a mission that is refined, implemented, validated, merged and released.",
     bullets: [
-      "Specialized agents: product owner, design, developer, QA, code review, release",
+      "Specialized agents, each with its own model, instructions and skills",
       "Missions, merge queue, releases and costs in one place",
       "From idea to shipped product, with you in control",
     ],
@@ -156,7 +156,7 @@ export const kairenShowcase = {
   lead: "Say what you want built: a SaaS, a mobile app, an API, a website. AI agents write the spec, the code and the tests, then review and merge, on all your projects at once. The code is public, and you run it on your own accounts.",
   /** The film, made twice: wide, and tall for phones. The dialogue is written on the picture. */
   film: {
-    label: "Kairen in 45 seconds: an idea for a booking app, told to Veqi, becomes a plan, three missions built in parallel and an app online.",
+    label: "Kairen in 45 seconds: an idea for a booking app, told to Veqi, becomes a plan. You set up your agents, three missions move forward in parallel, QA tries the app, and it goes online.",
     wide: { src: "/kairen/film-landscape.mp4", poster: "/kairen/film-landscape.webp" },
     tall: { src: "/kairen/film-portrait.mp4", poster: "/kairen/film-portrait.webp" },
   },
@@ -181,7 +181,7 @@ export const kairenShowcase = {
       src: "/kairen/decisions.webp",
       width: 1800,
       height: 1125,
-      alt: "A project's overview: a release to publish and a pull request to merge wait for the owner.",
+      alt: "A project's overview: a pull request waits for the owner's approval, and the next release is ready.",
     },
     {
       title: "Or just talk to Veqi",
@@ -193,11 +193,27 @@ export const kairenShowcase = {
     },
     {
       title: "A full team of agents",
-      text: "Product owner, designer, developer, QA, reviewer: each role is an agent, and you choose its model.",
+      text: "Product owner, designer, developer, QA, reviewer: each role is an agent. You choose its model, write its instructions and give it skills.",
       src: "/kairen/agents.webp",
       width: 1800,
-      height: 1438,
+      height: 1248,
       alt: "The team of agents, with each one's role, model and current work.",
+    },
+    {
+      title: "Agents that learn from mistakes",
+      text: "When the same defect keeps coming back, Kairen writes the skill that would have avoided it. You decide whether the agent gets it, then see if it helps.",
+      src: "/kairen/agent.webp",
+      width: 1800,
+      height: 1125,
+      alt: "The developer agent's page: a skill suggested from three missions sent back for the same defect, and the skills it already follows, each with its effect.",
+    },
+    {
+      title: "QA opens the app and tries it",
+      text: "Turn it on for a project, and QA starts the app, goes through the acceptance criteria in a browser and brings back pictures.",
+      src: "/kairen/qa.webp",
+      width: 1800,
+      height: 1125,
+      alt: "QA's verdict on a mission: three acceptance criteria hold, with three pictures of the booking app it opened.",
     },
   ],
   facts: [
