@@ -1,11 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { products } from "@/lib/site";
-import ProductVisual from "./ProductVisuals";
 import SectionHeading from "./SectionHeading";
+import { frame } from "./Showcase";
 
 export default function Products() {
   const track = useRef<HTMLUListElement>(null);
@@ -89,22 +90,8 @@ export default function Products() {
               className="card-border group flex h-full flex-col overflow-hidden rounded-xl3"
               style={{ "--card-accent": p.accent, "--card-accent-2": p.accent2 } as React.CSSProperties}
             >
-              {/* App window */}
-              <div className="relative m-3 overflow-hidden rounded-2xl border border-white/10 bg-ink">
-                <div className="flex items-center gap-1.5 border-b border-white/8 bg-white/[0.03] px-3 py-2">
-                  <span className="size-2 rounded-full bg-white/15" />
-                  <span className="size-2 rounded-full bg-white/15" />
-                  <span className="size-2 rounded-full bg-white/15" />
-                  <span className="ml-3 h-4 flex-1 rounded-md bg-white/[0.05] px-2 text-[9px] leading-4 text-mist">{p.id}.app</span>
-                </div>
-                <div className="aspect-[4/3] sm:aspect-[16/10]">
-                  <ProductVisual product={p} />
-                </div>
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100"
-                  style={{ background: `radial-gradient(60% 40% at 50% 100%, ${p.accent}22, transparent 70%)` }}
-                />
+              <div className={`m-3 ${frame}`}>
+                <Image src={p.shot.src} alt={p.shot.alt} width={p.shot.width} height={p.shot.height} sizes="(min-width: 64rem) 550px, (min-width: 40rem) 490px, 85vw" className="h-auto w-full" />
               </div>
               <div className="flex flex-1 flex-col p-6 pt-3 sm:p-8 sm:pt-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: p.accent }}>

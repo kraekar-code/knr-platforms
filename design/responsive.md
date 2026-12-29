@@ -12,7 +12,7 @@ over from their breakpoint upward.
 | --- | --- | --- | --- |
 | *(none)* | 0 | 0px | Mobile layout: one column, `px-4` gutters |
 | `sm:` | `40rem` | 640px | Wider gutters (`sm:px-6`), larger section padding (`sm:py-32`), larger type, wordmark next to the logo |
-| `md:` | `48rem` | 768px | **Desktop navigation** (links and CTA in the bar, burger hidden), page spotlight, 12-column footer |
+| `md:` | `48rem` | 768px | **Desktop navigation** (links and CTA in the bar, burger hidden), offer tabs instead of the list, screenshot grids, page spotlight, 12-column footer |
 | `lg:` | `64rem` | 1024px | 12-column section grids (Contact, FAQ), `lg:text-5xl` section titles, Process step numbers |
 | `xl:` | `80rem` | 1280px | Hero title only (`xl:text-[7.5rem]`) |
 
@@ -36,7 +36,7 @@ The header is the same at every width: fixed to the top (`fixed inset-x-0 top-0 
 
 ### Desktop: `md` and up (≥ 768px)
 
-- The primary links (`Platforms`, `Kairen`, `Games`, `Custom apps`, `Process`, `FAQ`, from `nav` in `lib/site.ts`) appear
+- The primary links (`Platforms`, `Kairen`, `Mac app`, `Games`, `For clients`, `FAQ`, from `nav` in `lib/site.ts`) appear
   in the bar: `hidden … md:flex`, `gap-5` then `lg:gap-8`, `text-sm font-medium`.
 - Hovered links and the current page (`aria-current="page"`) get an animated sky → amber underline (`.nav-link`).
 - The "Let's talk" button (`bg-carbon text-white rounded-full px-5`, `min-h-10`) shows on the right
@@ -68,6 +68,7 @@ The code meets this rule as follows:
 - Carousel arrows: `size-12` = 48px.
 - Mobile menu links: `py-3` plus `text-base` line height, at least 48px tall and full width.
 - FAQ toggles: the whole row is the button (`w-full py-6`). The `size-10` circle is only its icon.
+- Offer tabs: the whole block (title and text) is the button. Their links use `min-h-11` = 44px.
 - Form fields: `px-4 py-3`, full width.
 
 Known gaps that fall below the rule (this documentation does not change them):
@@ -75,6 +76,6 @@ Known gaps that fall below the rule (this documentation does not change them):
 - The desktop "Let's talk" nav button is `min-h-10` (40px). It only shows from `md`, where a pointer is the usual input.
 - The carousel position dots in `Products.tsx` are `h-1.5` (6px) tall.
 
-Touch-specific behavior: pointer-following effects (`Spotlight`, `MagneticButton`, `TiltCard`) react
+Touch-specific behavior: pointer-following effects (`Spotlight`, `MagneticButton`) react
 to mouse moves only. `Spotlight` also stops itself on `(pointer: coarse)` devices and renders only
 from `md`.

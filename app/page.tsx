@@ -4,10 +4,12 @@ import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import KairenShowcase from "@/components/KairenShowcase";
+import MyloriaShowcase from "@/components/MyloriaShowcase";
 import Marquee from "@/components/Marquee";
 import Nav from "@/components/Nav";
 import Process from "@/components/Process";
 import Products from "@/components/Products";
+import PulseShowcase from "@/components/PulseShowcase";
 import ScrollProgress from "@/components/ScrollProgress";
 import Services from "@/components/Services";
 import Spotlight from "@/components/Spotlight";
@@ -25,7 +27,9 @@ export default function Home() {
         <Marquee />
         <Products />
         <KairenShowcase />
+        <PulseShowcase />
         <CouacStreetShowcase />
+        <MyloriaShowcase />
         <Services
           eyebrow="For our clients"
           title={platformServices.title}

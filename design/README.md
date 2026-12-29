@@ -29,7 +29,7 @@ sections switch to carbon on paper. Accents come from a blue → violet → ambe
 | `violet` | `#7a6cc0` | Gradient midpoint (`.text-gradient-blue`, MagneticButton hover fill) |
 | `amber` | `#f2a64a` | Warm accent: gradient end, nav-link underline end, contact glow blob |
 | `coral` | `#ff7a59` | Same hex as Veyra's `accent2`. No component uses the token itself |
-| `mint` | `#3ddc97` | Success / "live" states in product mockups |
+| `mint` | `#3ddc97` | Defined in the theme. No component uses it yet |
 | `fog` | `#d4d4d8` | Body text on dark (`body { color: var(--color-fog) }`) |
 | `mist` | `#8e8e99` | Secondary text: leads, descriptions, footer |
 | `paper` | `#f4f4f1` | Light surfaces: `.section-light`, `.glass-light`, mobile menu |
@@ -76,7 +76,7 @@ is colored with `accent`.
 - Theme tokens: `rounded-xl2` = `1.25rem`, `rounded-xl3` = `1.75rem`. `rounded-xl3` is the radius of
   the big containers: product cards, the contact form panel and the service cards.
 - Tailwind defaults used in components: `rounded-full` (buttons, nav bar, icon buttons, pills),
-  `rounded-3xl` (mobile menu), `rounded-2xl` (mobile menu items, app window inside product cards, service
+  `rounded-3xl` (mobile menu), `rounded-2xl` (mobile menu items, screenshots, service
   icons) and `rounded-xl` (form fields).
 - Focus ring: `outline: 2px solid var(--color-sky); outline-offset: 3px; border-radius: 4px` on `:focus-visible`.
 
@@ -146,16 +146,21 @@ The `@theme` block defines no shadow tokens. The shadows in use are arbitrary va
 
 - **Product card** (`Products`): `<article className="card-border group … rounded-xl3">`. It has a gradient
   border (`.card-border::before`, the product's `accent` → transparent → `accent2`, `opacity: 0.35`, `1` on
-  hover), a mock app window inside (`m-3 rounded-2xl border border-white/10 bg-ink` with three `size-2`
-  dots), and a body of `p-6 pt-3 sm:p-8 sm:pt-4`. The category label uses `text-xs uppercase
+  hover), a real screen of the product inside (the screenshot frame below, with `m-3`), and a body of `p-6 pt-3 sm:p-8 sm:pt-4`. The category label uses `text-xs uppercase
   tracking-[0.2em]` in the accent color, and the name uses `font-display text-3xl font-bold`.
 - **Glass panel** (`Contact` form): `glass rounded-xl3 p-6 sm:p-8`.
 - **Light card** (`Services`): `rounded-xl3 border border-carbon/10 bg-white p-8 sm:p-10` with the shadow
   listed above. Its icon tile is `size-12 rounded-2xl bg-carbon text-white`.
-- **Screenshot** (`KairenShowcase`, `CouacStreetShowcase`): `rounded-2xl border border-white/10 bg-ink-2` around a real screen of the
-  product, never cropped on its sides. Its caption sits below, outside any card.
-- **`TiltCard`**: a wrapper that tilts in 3D toward the pointer (`intensity` 8 by default, spring
-  `stiffness: 180, damping: 20`, perspective 1200) and shows a white sheen at 8% that follows the pointer.
+- **Screenshot** (`frame` in `Showcase`): `overflow-hidden rounded-2xl border border-white/10 bg-ink-2` around a screen of the
+  product, never cropped on its sides. Its caption sits below, outside any card. Products are always shown with
+  their own interface, never with a generic drawing.
+- **Product section** (`KairenShowcase`, `PulseShowcase`, `CouacStreetShowcase`, `MyloriaShowcase`): a `SectionHeading`, the calls
+  to action, then the parts of `Showcase`: `MainScreen` (full content width; MyLoria has a film in the same frame instead), `ScreenGrid` (2 or 3 columns from
+  `md`, caption below each screen) and `Facts` (three short facts, then a `text-xs` note that says what the
+  screens show).
+- **Offers** (`Offers`, under the hero title): from `md`, four tabs (`border-t-2`, `sky` when selected, `white/15`
+  otherwise) over one 16:10 screen shown whole; arrow keys, Home and End move between tabs. Below `md`, a plain
+  list with every screen visible.
 
 ### Navigation (`Nav`)
 

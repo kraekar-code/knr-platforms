@@ -23,7 +23,7 @@ export default function Footer() {
           <p className="mt-6 font-display text-sm font-semibold text-gradient">{site.tagline}</p>
         </div>
         <div className="md:col-span-3 md:col-start-7">
-          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white">Our platforms</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white">What we build</h3>
           <ul className="mt-4 space-y-2">
             {products.map((p) => (
               <li key={p.id}>
@@ -33,8 +33,18 @@ export default function Footer() {
               </li>
             ))}
             <li>
+              <Link href="/#pulse" className="text-sm text-mist transition hover:text-white">
+                Pulse
+              </Link>
+            </li>
+            <li>
               <Link href="/#couac-street" className="text-sm text-mist transition hover:text-white">
                 Couac Street
+              </Link>
+            </li>
+            <li>
+              <Link href="/#myloria" className="text-sm text-mist transition hover:text-white">
+                MyLoria
               </Link>
             </li>
             <li>
