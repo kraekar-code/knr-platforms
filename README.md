@@ -41,7 +41,7 @@ npm run typecheck  # TypeScript only
 
 ## Screens
 
-Every product is shown with its own interface and demo data, never a generic drawing. The Pulse images are the exception to replace: they are redrawn from the app's SwiftUI code, because the app only runs on a Mac. To use real captures, replace the four files in `public/pulse/`, update their sizes in `lib/site.ts` if they differ, and change the section's `note`.
+Every product is shown with its own interface, never a generic drawing. The Pulse images are captures of the app on a Mac.
 
 `public/offer/website.webp` is a capture of this home page (1680 × 1050). Take it again when the top of the page changes.
 

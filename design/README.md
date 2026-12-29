@@ -159,7 +159,7 @@ The `@theme` block defines no shadow tokens. The shadows in use are arbitrary va
   `md`, caption below each screen) and `Facts` (three short facts, then a `text-xs` note that says what the
   screens show).
 - **Offers** (`Offers`, under the hero title): from `md`, four tabs (`border-t-2`, `sky` when selected, `white/15`
-  otherwise) over one 16:10 screen shown whole; arrow keys, Home and End move between tabs. Below `md`, a plain
+  otherwise) over one screen shown whole, at its own proportions; arrow keys, Home and End move between tabs. Below `md`, a plain
   list with every screen visible.
 
 ### Navigation (`Nav`)

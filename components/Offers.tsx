@@ -58,8 +58,8 @@ export default function Offers() {
         </div>
         {offers.map((o, i) => (
           <div key={o.id} role="tabpanel" id={`offer-${o.id}`} aria-labelledby={`offer-tab-${o.id}`} hidden={i !== index} className="mt-8">
-            <div className={`relative aspect-[16/10] ${frame}`}>
-              <Image src={o.src} alt={o.alt} fill priority={i === 0} sizes="(min-width: 80rem) 1232px, 100vw" className="object-contain" />
+            <div className={frame}>
+              <Image src={o.src} alt={o.alt} width={o.width} height={o.height} priority={i === 0} sizes="(min-width: 80rem) 1232px, 100vw" className="h-auto w-full" />
             </div>
             <div className="mt-3 text-right">
               <Example offer={o} />
