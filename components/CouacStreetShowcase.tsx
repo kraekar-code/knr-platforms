@@ -4,8 +4,7 @@ import { couacStreetShowcase } from "@/lib/site";
 import MagneticButton from "./MagneticButton";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
-
-const frame = "overflow-hidden rounded-2xl border border-white/10 bg-ink-2";
+import { Facts, MainScreen, ScreenGrid } from "./Showcase";
 
 /** Couac Street's own section: real screens of the board game and the way to play it. */
 export default function CouacStreetShowcase() {
@@ -32,9 +31,7 @@ export default function CouacStreetShowcase() {
           </MagneticButton>
         </Reveal>
 
-        <Reveal className={`mt-14 ${frame}`}>
-          <Image src={main.src} alt={main.alt} width={main.width} height={main.height} sizes="(min-width: 80rem) 1232px, 100vw" className="h-auto w-full" />
-        </Reveal>
+        <MainScreen shot={main} />
 
         <div className="mt-16 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-7">
@@ -46,27 +43,8 @@ export default function CouacStreetShowcase() {
           </Reveal>
         </div>
 
-        <ul className="mt-16 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-3">
-          {screens.map((screen) => (
-            <Reveal key={screen.src} as="li">
-              <div className={frame}>
-                <Image src={screen.src} alt={screen.alt} width={screen.width} height={screen.height} sizes="(min-width: 80rem) 390px, (min-width: 48rem) 33vw, 100vw" className="h-auto w-full" />
-              </div>
-              <h3 className="mt-5 text-xl font-semibold text-white">{screen.title}</h3>
-              <p className="mt-2 max-w-lg text-base leading-relaxed text-mist">{screen.text}</p>
-            </Reveal>
-          ))}
-        </ul>
-
-        <ul className="mt-16 grid grid-cols-1 gap-8 border-t border-white/8 pt-10 md:grid-cols-3">
-          {facts.map((fact) => (
-            <li key={fact.title}>
-              <h3 className="text-base font-semibold text-white">{fact.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-mist">{fact.text}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-10 text-xs text-mist">Real screens of Couac Street, with invented players. A game, not financial advice.</p>
+        <ScreenGrid screens={screens} columns={3} />
+        <Facts facts={facts} note="Real screens of Couac Street, with invented players. A game, not financial advice." />
       </div>
     </section>
   );

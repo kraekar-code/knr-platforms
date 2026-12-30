@@ -1,8 +1,8 @@
 export const site = {
   name: "KNR Platforms",
-  tagline: "Apps and platforms, for our clients and for everyone.",
+  tagline: "Custom AI platforms, websites, native apps and serious games.",
   description:
-    "KNR Platforms designs, builds and runs software: our own AI-powered platforms open to the public, and custom apps and platforms built for our clients.",
+    "KNR Platforms builds custom AI platforms, websites, native apps and serious games: our own products, and software made to measure for companies large and small.",
   // TODO: check this contact address exists before going live.
   email: "contact@knrplatforms.com",
   url: "https://knrplatforms.com",
@@ -11,10 +11,58 @@ export const site = {
 export const nav = [
   { label: "Platforms", href: "/#products" },
   { label: "Kairen", href: "/#kairen" },
+  { label: "Mac app", href: "/#pulse" },
   { label: "Games", href: "/#couac-street" },
-  { label: "Custom apps", href: "/#services" },
-  { label: "Process", href: "/#process" },
+  { label: "For clients", href: "/#services" },
   { label: "FAQ", href: "/#faq" },
+];
+
+/** What we make, each with a real product as the proof. Shown at the top of the home page. */
+export const offers = [
+  {
+    id: "platforms",
+    title: "AI platforms",
+    text: "Business platforms with AI at work inside, built around the way your teams do their job.",
+    example: "Veyra, our video platform",
+    href: "/#products",
+    src: "/products/veyra.webp",
+    width: 2000,
+    height: 1250,
+    alt: "Veyra: a corporate video in review, its scenes, and the team's remarks pinned to the timecode.",
+  },
+  {
+    id: "native",
+    title: "Native apps",
+    text: "Apps made for the machine they run on, when a web page is not enough.",
+    example: "Pulse, our macOS app",
+    href: "/#pulse",
+    src: "/pulse/dashboard.webp",
+    width: 1432,
+    height: 797,
+    alt: "Pulse on macOS: gauges for the processor, graphics, memory and disk of a Mac in good shape.",
+  },
+  {
+    id: "games",
+    title: "Serious games",
+    text: "Games that teach a subject by playing it, on a TV, a phone or a tablet.",
+    example: "Couac Street, our board game",
+    href: "/#couac-street",
+    src: "/couac-street/board.webp",
+    width: 1920,
+    height: 1080,
+    alt: "The Couac Street board: three shops around a pond with their share prices, and four ducks choosing what to buy.",
+  },
+  {
+    id: "websites",
+    title: "Websites",
+    text: "Fast, carefully designed sites that say clearly what you do.",
+    example: "The site you are reading",
+    href: "/#services",
+    src: "/offer/website.webp",
+    width: 2000,
+    height: 1250,
+    alt: "The KNR Platforms website: its headline and the way to start a project.",
+  },
 ];
 
 export type Product = {
@@ -27,6 +75,7 @@ export type Product = {
   coreIdea: string;
   accent: string;
   accent2: string;
+  shot: { src: string; width: number; height: number; alt: string };
 };
 
 export const products: Product[] = [
@@ -45,6 +94,7 @@ export const products: Product[] = [
     coreIdea: "Make enterprise architecture understandable to everyone.",
     accent: "#2F8BFF",
     accent2: "#7A6CC0",
+    shot: { src: "/products/lumarcs.webp", width: 2000, height: 1250, alt: "A Lumarcs blueprint: product data feeding an online store, an iPad app and a client care center." },
   },
   {
     id: "veyra",
@@ -61,6 +111,7 @@ export const products: Product[] = [
     coreIdea: "Simplify professional video creation through AI and collaboration.",
     accent: "#F2A64A",
     accent2: "#FF7A59",
+    shot: { src: "/products/veyra.webp", width: 2000, height: 1250, alt: "Veyra: a corporate video in review, with its scenes and the team's remarks." },
   },
   {
     id: "kairen",
@@ -77,6 +128,7 @@ export const products: Product[] = [
     coreIdea: "Build software through coordinated teams of specialized AI agents.",
     accent: "#7C5CFF",
     accent2: "#2F8BFF",
+    shot: { src: "/kairen/mission.webp", width: 1800, height: 1125, alt: "A Kairen mission on autopilot, with the developer agent at work." },
   },
   {
     id: "fliplab",
@@ -93,6 +145,7 @@ export const products: Product[] = [
     coreIdea: "Turn collective thinking into meaningful decisions.",
     accent: "#3DDC97",
     accent2: "#2F8BFF",
+    shot: { src: "/products/fliplab.webp", width: 2000, height: 1250, alt: "FlipLab on the big screen: five bad ideas from the room, each turned into a principle worth building." },
   },
 ];
 
@@ -221,15 +274,99 @@ export const couacStreetShowcase = {
   ],
 };
 
+/** The Pulse section: our native macOS app. Its interface is in French. */
+export const pulseShowcase = {
+  lead: "Pulse is a native macOS app, written in SwiftUI. It watches the processor, memory, disk and temperature of a Mac, says in plain words what slows it down, and frees memory before a game.",
+  main: {
+    src: "/pulse/dashboard.webp",
+    width: 1432,
+    height: 797,
+    alt: "The Pulse overview: a health score of 90, gauges for the processor, graphics, memory and disk, and the load of each core.",
+  },
+  screens: [
+    {
+      title: "What starts on its own",
+      text: "The services your apps install, which ones you can turn off, and why. Nothing is deleted.",
+      src: "/pulse/startup.webp",
+      width: 1960,
+      height: 1019,
+      alt: "Startup: 14 services that start on their own, and the ones Pulse recommends turning off.",
+    },
+    {
+      title: "Game Mode",
+      text: "It closes the apps you ticked and pauses background services, to give their memory back to the game.",
+      src: "/pulse/gaming.webp",
+      width: 1960,
+      height: 1019,
+      alt: "Game Mode: open apps and background services with a checkbox each, and 2.58 GB of memory to get back.",
+    },
+    {
+      title: "Storage you can read",
+      text: "What fills the disk, folder by folder, and the largest files with the last time they were opened.",
+      src: "/pulse/disk.webp",
+      width: 1960,
+      height: 1019,
+      alt: "Storage: the size of each category, then the largest apps with the last time they were opened.",
+    },
+  ],
+  facts: [
+    { title: "Native, not a web page", text: "SwiftUI on Apple Silicon, macOS 14 and later, with a panel in the menu bar." },
+    { title: "It warns you in time", text: "Memory under pressure, a runaway app, overheating or a full disk: Pulse sends a notification." },
+    { title: "An app for your own teams", text: "We build native apps for clients too. Write to us." },
+  ],
+};
+
+/** The MyLoria section: the family race we are building. Its interface is in French, like the curriculum it follows. */
+export const myloriaShowcase = {
+  lead: "Our next game is a bike race around France for the whole family, on the TV. A fox, a wolf, a rabbit and a bear ride from Brest to Paris, and only the right answers move them forward: history, geography, French and maths, each at their own school level.",
+  film: {
+    src: "/myloria/film.mp4",
+    poster: "/myloria/film.webp",
+    label: "The end of a race in MyLoria: a fox and a wolf sprint through Paris at dusk, and the wolf wins by a wheel.",
+  },
+  screens: [
+    {
+      title: "All of France, in 3D",
+      text: "Thirty-five squares, eight cities and a mountain pass, from Brest to Paris.",
+      src: "/myloria/france.webp",
+      width: 1920,
+      height: 1080,
+      alt: "France seen from above in low-poly 3D, with the road and its cities: Brest, Nantes, Bordeaux, Avignon, Grenoble, Strasbourg and Paris.",
+    },
+    {
+      title: "Choose your effort",
+      text: "The harder the question, the further you ride. Miss it, and you stay where you are.",
+      src: "/myloria/climb.webp",
+      width: 1920,
+      height: 1080,
+      alt: "The fox takes the lead in the climb while animals cheer along the road.",
+    },
+    {
+      title: "A challenge for everyone",
+      text: "How tall is Strasbourg Cathedral? The closest guess wins the region's jersey.",
+      src: "/myloria/challenge.webp",
+      width: 1920,
+      height: 1080,
+      alt: "Strasbourg Cathedral with a measuring pole and the guess of each player.",
+    },
+  ],
+  facts: [
+    { title: "In progress", text: "This is a first demonstration of the race. It is not open to the public yet." },
+    { title: "One TV, a phone each", text: "Everyone answers their own questions on their phone, then watches the race together." },
+    { title: "Studying pays off", text: "Work done during the week earns bonuses for the race." },
+  ],
+};
+
 /** What we build for clients, beyond our own products. */
 export const platformServices = {
   title: "Apps and platforms built for you",
   intro:
-    "The same team that builds our own platforms builds yours, from the first prototype to the product in production.",
+    "Large company or small business: the team behind our own products builds yours, from the first prototype to the product in production.",
   items: [
-    "Web and mobile applications",
-    "SaaS platforms and client portals",
-    "AI features, agents and business automation",
+    "Custom AI platforms, agents and business automation",
+    "Web applications, SaaS platforms and client portals",
+    "Websites",
+    "Native apps for Mac and mobile",
     "Integration with your existing systems",
     "Serious games and digital board games",
     "Product design and functional analysis",
@@ -255,11 +392,11 @@ export const platformFaqs = [
   },
   {
     q: "Do you make games too?",
-    a: "Yes. Couac Street, our board game about investing, is played on a TV and phones, or solo, at couacstreet.com. We also design serious games for clients, to teach a subject by playing.",
+    a: "Yes. Couac Street, our board game about investing, is played on a TV and phones, or solo, at couacstreet.com. MyLoria, a family bike race around France where right answers move you forward, is in progress. We also design serious games for clients, to teach a subject by playing.",
   },
   {
     q: "Do you build apps for clients?",
-    a: "Yes. We design and build web and mobile apps, SaaS platforms and client portals, with AI where it helps, and we can host and maintain them after launch.",
+    a: "Yes, for large companies and small ones. We design and build custom AI platforms, websites, web and native apps, and serious games, and we can host and maintain them after launch.",
   },
   {
     q: "How does AI fit into what you build?",
@@ -272,9 +409,10 @@ export const platformFaqs = [
 ];
 
 export const marquee = [
-  "Web & Mobile Apps",
+  "Custom AI Platforms",
+  "Websites",
+  "Native Apps",
   "SaaS Platforms",
-  "Artificial Intelligence",
   "AI Agents",
   "Business Automation",
   "Client Portals",
