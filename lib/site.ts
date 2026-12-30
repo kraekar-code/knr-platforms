@@ -165,7 +165,7 @@ export const kairenShowcase = {
   ],
   facts: [
     { title: "Your accounts, your code", text: "Kairen works in your own GitHub repositories." },
-    { title: "Your Claude plan or an API key", text: "You decide what the agents run on." },
+    { title: "Your Claude plan or any API key", text: "Claude, OpenAI or open models: you choose what the agents run on." },
     { title: "Free for noncommercial use", text: "Using it for a business needs a commercial license: write to us." },
   ],
 };
