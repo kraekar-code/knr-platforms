@@ -3,8 +3,9 @@ export const site = {
   tagline: "Custom AI platforms, websites, native apps and serious games.",
   description:
     "KNR Platforms builds custom AI platforms, websites, native apps and serious games: our own products, and software made to measure for companies large and small.",
-  // TODO: check this contact address exists before going live.
-  email: "contact@knrplatforms.com",
+  // The company that runs KNR Platforms. App stores check that the site names it.
+  legalName: "KNR Consulting LLC",
+  email: "contact@knr-consulting-us.com",
   url: "https://knrplatforms.com",
 };
 

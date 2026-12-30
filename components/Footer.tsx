@@ -78,7 +78,9 @@ export default function Footer() {
         </div>
       </div>
       <div className="mx-auto mt-12 flex max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-white/8 px-4 pt-6 text-xs text-mist sm:px-6">
-        <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+        <p>
+          © {new Date().getFullYear()} {site.legalName}. All rights reserved. {site.name} is a brand of {site.legalName}.
+        </p>
       </div>
     </footer>
   );

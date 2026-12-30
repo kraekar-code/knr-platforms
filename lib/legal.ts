@@ -22,14 +22,14 @@ export type PrivacySection = {
 };
 
 export const privacy = {
-  updated: "2026-10-13",
+  updated: "2026-12-30",
   intro: `This page explains what personal data ${site.name} handles when you visit ${site.url.replace("https://", "")} or contact us, and the rights you have over it under the GDPR and the ePrivacy rules.`,
   sections: [
     {
       id: "operator",
       title: "Who is responsible",
       paragraphs: [
-        `The controller of the data described on this page is ${site.name}. For any question about privacy, or to exercise your rights, write to ${site.email}.`,
+        `The controller of the data described on this page is ${site.legalName}, the company behind ${site.name}. For any question about privacy, or to exercise your rights, write to ${site.email}.`,
       ],
     },
     {
